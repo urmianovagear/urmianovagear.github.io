@@ -68,10 +68,10 @@
         },
         {
           "@type": "Question",
-          "name": "لینک همکاری در فروش یعنی چی و چرا بیشتر دکمه‌های خرید فعلاً غیرفعالن؟",
+          "name": "لینک همکاری در فروش یعنی چی؟",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "لینک همکاری در فروش یعنی اگر از طریق لینک خرید سایت، خرید نهایی در فروشگاه انجام شود، ممکن است کمیسیون کوچکی به NovaGear برسد، بدون اینکه قیمت برای خریدار بیشتر شود. لینک‌های خرید به‌تدریج اضافه می‌شوند و فعلاً ۱۳۱ لینک همکاری در فروش از ۱۶۹ محصول فعال است؛ دکمه خرید بقیه محصول‌ها صادقانه با برچسب «لینک خرید به‌زودی اضافه می‌شود» غیرفعال‌اند و هیچ لینک معمولی‌ای جای آن‌ها گذاشته نشده است."
+            "text": "لینک همکاری در فروش یعنی اگر از طریق لینک خرید سایت، خرید نهایی در فروشگاه انجام شود، ممکن است کمیسیون کوچکی به NovaGear برسد، بدون اینکه قیمت برای خریدار بیشتر شود. دکمه خرید هر ۱۶۹ محصول فعال است و همه لینک‌ها، لینک همکاری در فروش‌اند؛ هیچ لینک معمولی‌ای جای آن‌ها گذاشته نشده است."
           }
         },
         {
@@ -119,7 +119,7 @@
           "name": "NovaGear فروشگاه است؟ خرید، ارسال و برگشت کالا با کیست؟",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "نه، NovaGear فروشگاه نیست و خودش چیزی نمی‌فروشد؛ فقط راهنمای خرید است. محصول‌ها از دیجی‌کالا انتخاب شده‌اند و خرید، پرداخت، ارسال، گارانتی و برگشت کالا همه با دیجی‌کالا و فروشنده همان محصول است، نه NovaGear. لینک‌های خرید به‌تدریج فعال می‌شوند و فعلاً ۱۳۱ لینک همکاری در فروش از ۱۶۹ محصول فعال است؛ ممکن است سایت از خرید از طریق آن لینک‌ها کمیسیون بگیرد، بدون هیچ هزینه اضافه برای خریدار."
+            "text": "نه، NovaGear فروشگاه نیست و خودش چیزی نمی‌فروشد؛ فقط راهنمای خرید است. محصول‌ها از دیجی‌کالا انتخاب شده‌اند و خرید، پرداخت، ارسال، گارانتی و برگشت کالا همه با دیجی‌کالا و فروشنده همان محصول است، نه NovaGear. دکمه خرید هر ۱۶۹ محصول فعال است و همه لینک‌ها، لینک همکاری در فروش‌اند؛ ممکن است سایت از خرید از طریق آن لینک‌ها کمیسیون بگیرد، بدون هیچ هزینه اضافه برای خریدار."
           }
         }
       ]
@@ -1001,6 +1001,20 @@ html[data-theme="light"] .hero-chips .icon{color:#047857}
 .seo-links a{color:var(--brand);font-weight:800;font-size:.9rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .seo-links a:hover{text-decoration:underline}
 .seo-links .icon{width:16px;height:16px}
+
+/* active buy buttons: every product link is live — vivid orange-red so
+   «خرید از دیجی‌کالا» stands out clearly in both dark and light themes */
+.buy-btn,.product .buy-btn,.result .buy-btn,.compare-verdict .buy-btn{
+  background:linear-gradient(135deg,#f97316,#ea580c 38%,#dc2626 72%,#be123c);
+  color:#ffffff;font-weight:900;
+  border:2px solid rgba(255,255,255,.35);cursor:pointer;text-decoration:none;
+  box-shadow:0 14px 32px rgba(220,38,38,.42),0 4px 14px rgba(249,115,22,.35),inset 0 1px 0 rgba(255,255,255,.45);
+  text-shadow:0 1px 2px rgba(120,10,10,.35)}
+.buy-btn .icon,.product .buy-btn .icon,.result .buy-btn .icon,.compare-verdict .buy-btn .icon{color:#ffffff}
+.buy-btn:hover,.product .buy-btn:hover,.result .buy-btn:hover,.compare-verdict .buy-btn:hover{
+  background:linear-gradient(135deg,#fb923c,#f97316 38%,#ef4444 72%,#e11d48);color:#ffffff;
+  transform:translateY(-2px);box-shadow:0 18px 40px rgba(220,38,38,.52),0 6px 18px rgba(249,115,22,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+.buy-btn:active,.product .buy-btn:active,.result .buy-btn:active,.compare-verdict .buy-btn:active{transform:scale(.98)}
 </style>
 </head>
 <body>
@@ -1154,11 +1168,11 @@ html[data-theme="light"] .hero-chips .icon{color:#047857}
             </div>
             <div class="res-product" id="resProduct"></div>
             <div class="buy-box">
-              <button type="button" class="btn buy-btn" id="buyBtn" disabled>
+              <button type="button" class="btn btn-primary buy-btn" id="buyBtn">
                 <svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg>
-                <span id="buyBtnText">لینک خرید به‌زودی اضافه می‌شود</span>
+                <span id="buyBtnText">مشاهده قیمت لحظه‌ای و خرید از دیجی‌کالا</span>
               </button>
-              <p class="buy-note">لینک‌های خرید این سایت «لینک همکاری در فروش» هستند و به‌تدریج اضافه می‌شوند؛ فعلاً ۱۳۱ لینک از ۱۶۹ محصول فعال است. اگر از آن‌ها خرید کنی، ممکن است بخشی از مبلغ فروش به‌عنوان کمیسیون به ما برسد، بدون اینکه قیمت برای تو بیشتر شود.</p>
+              <p class="buy-note">لینک‌های خرید این سایت «لینک همکاری در فروش» هستند و دکمه خرید هر ۱۶۹ محصول فعال است. اگر از آن‌ها خرید کنی، ممکن است بخشی از مبلغ فروش به‌عنوان کمیسیون به ما برسد، بدون اینکه قیمت برای تو بیشتر شود.</p>
             </div>
           </div>
         </div>
@@ -1214,7 +1228,7 @@ html[data-theme="light"] .hero-chips .icon{color:#047857}
       </div>
       <div class="products-note">
         <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
-        <span><b>قبل از خرید بخون:</b> قیمت و موجودی بیشتر محصول‌ها در ۲۲ آذر ۱۴۰۵ و ۹ گوشی گیمینگ و جانبی‌های جدید در ۲۳ آذر ۱۴۰۵ (۱۴ دسامبر ۲۰۲۶) در دیجی‌کالا بررسی شده و ممکن است تغییر کند؛ قیمت نهایی همان قیمت دیجی‌کالا هنگام خرید است و در گوشی‌ها رجیستری و کد فعال‌سازی همتا را قبل از خرید قطعی کن؛ در وسایل ماینکرفت فقط لگوهای LEGO با برند و کد ست مشخص، اصل معرفی شده و بقیه «طرح ماینکرفت» هستن، چون رسمی یا لایسنس‌دار بودنشان در صفحه محصول ثابت نشده است؛ قبل از خرید در دیجی‌کالا دوباره بررسی کنید. ویدیوها و عکس‌های دیجی‌کالا اینجا کپی نشده‌اند؛ محصول‌هایی که نشان «ویدیوی معرفی در صفحه دیجی‌کالا دارد» دارن، ویدیوشون رو بعد از وصل شدن لینک خرید، در صفحه خودشون در دیجی‌کالا می‌بینی. لینک‌های خرید «لینک همکاری در فروش» هستن و به‌تدریج اضافه می‌شن؛ فعلاً ۱۳۱ لینک از ۱۶۹ محصول فعاله و دکمه خرید بقیه محصول‌ها تا آماده شدن لینکشون غیرفعاله. قیمت برای تو فرقی نمی‌کنه.</span>
+        <span><b>قبل از خرید بخون:</b> قیمت و موجودی بیشتر محصول‌ها در ۲۲ آذر ۱۴۰۵ و ۹ گوشی گیمینگ و جانبی‌های جدید در ۲۳ آذر ۱۴۰۵ (۱۴ دسامبر ۲۰۲۶) در دیجی‌کالا بررسی شده و ممکن است تغییر کند؛ قیمت نهایی همان قیمت دیجی‌کالا هنگام خرید است و در گوشی‌ها رجیستری و کد فعال‌سازی همتا را قبل از خرید قطعی کن؛ در وسایل ماینکرفت فقط لگوهای LEGO با برند و کد ست مشخص، اصل معرفی شده و بقیه «طرح ماینکرفت» هستن، چون رسمی یا لایسنس‌دار بودنشان در صفحه محصول ثابت نشده است؛ قبل از خرید در دیجی‌کالا دوباره بررسی کنید. ویدیوها و عکس‌های دیجی‌کالا اینجا کپی نشده‌اند؛ محصول‌هایی که نشان «ویدیوی معرفی در صفحه دیجی‌کالا دارد» دارن، ویدیوشون رو با دکمه خرید، در صفحه خودشون در دیجی‌کالا می‌بینی. لینک‌های خرید «لینک همکاری در فروش» هستن و دکمه خرید هر ۱۶۹ محصول فعاله. قیمت برای تو فرقی نمی‌کنه.</span>
       </div>
       <div class="product-tools">
         <label class="search-box"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="productSearch" placeholder="جست‌وجو در محصول‌ها؛ مثلاً گوشی پوکو، پلی‌استیشن، ایکس‌باکس، RTX، باونیا، کیس گرین، کریپر…" aria-label="جست‌وجو در محصول‌های واقعی"></label>
@@ -1340,9 +1354,9 @@ html[data-theme="light"] .hero-chips .icon{color:#047857}
       <div class="compare" id="compareBox" role="tabpanel"></div>
       <div class="compare-verdict">
         <div><b id="verdictTitle"></b><span id="verdictText"></span></div>
-        <button type="button" class="btn buy-btn" style="width:auto" disabled>
+        <button type="button" class="btn btn-primary buy-btn" id="verdictBuyBtn" style="width:auto">
           <svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg>
-          مشاهده قیمت لحظه‌ای و خرید — به‌زودی
+          مشاهده قیمت لحظه‌ای و خرید از دیجی‌کالا
         </button>
       </div>
     </div>
@@ -1981,7 +1995,7 @@ html[data-theme="light"] .hero-chips .icon{color:#047857}
           <div class="how-step">
             <svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg>
             <h3>۳. از لینک خرید بخر</h3>
-            <p>کنار پیشنهادها به‌تدریج لینک خرید دیجی‌کالا قرار می‌گیره تا مستقیم به محصول برسی؛ فعلاً ۱۳۱ لینک از ۱۶۹ محصول فعاله.</p>
+            <p>کنار هر پیشنهاد، لینک خرید دیجی‌کالا هست تا مستقیم به محصول برسی؛ دکمه خرید هر ۱۶۹ محصول فعاله.</p>
           </div>
         </div>
         <div class="criteria">
@@ -2008,7 +2022,7 @@ html[data-theme="light"] .hero-chips .icon{color:#047857}
         </div>
         <div class="honest">
           <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
-          <span><b>شفاف و صادقانه:</b> لینک‌های خرید «لینک همکاری در فروش» هستن و به‌تدریج اضافه می‌شن؛ فعلاً ۱۳۱ لینک از ۱۶۹ محصول فعاله. یعنی اگر از طریق آن‌ها خرید کنی، ممکن است کمیسیون کوچکی به ما برسد و قیمت برای تو هیچ فرقی نمی‌کند. دکمه خرید محصول‌هایی که لینکشون هنوز آماده نیست غیرفعاله و هیچ قیمت یا تخفیف ساختگی‌ای اینجا نمی‌بینی.</span>
+          <span><b>شفاف و صادقانه:</b> لینک‌های خرید «لینک همکاری در فروش» هستن و دکمه خرید هر ۱۶۹ محصول فعاله. یعنی اگر از طریق آن‌ها خرید کنی، ممکن است کمیسیون کوچکی به ما برسد و قیمت برای تو هیچ فرقی نمی‌کند. هیچ قیمت یا تخفیف ساختگی‌ای هم اینجا نمی‌بینی.</span>
         </div>
       </div>
     </div>
@@ -2069,8 +2083,8 @@ html[data-theme="light"] .hero-chips .icon{color:#047857}
         <article class="info-card">
           <span class="cat-ic tint-teal"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></span>
           <h3>لینک‌های خرید ممکن است کمیسیون داشته باشند</h3>
-          <p>لینک‌های خرید این سایت «لینک همکاری در فروش» هستند و به‌تدریج اضافه می‌شوند؛ فعلاً ۱۳۱ لینک از ۱۶۹ محصول فعال است. یعنی اگر از طریق آن‌ها خرید نهایی انجام شود، ممکن است بخشی از مبلغ فروش به‌عنوان کمیسیون به این رسانه برسد. قیمت محصول برای خریدار به‌خاطر این لینک‌ها بیشتر نمی‌شود.</p>
-          <p>دکمه خرید بقیه محصول‌ها تا آماده شدن لینکشان با برچسب «لینک خرید به‌زودی اضافه می‌شود» غیرفعال است و هیچ لینک معمولی‌ای به‌جای لینک همکاری قرار نگرفته است.</p>
+          <p>لینک‌های خرید این سایت «لینک همکاری در فروش» هستند و دکمه خرید هر ۱۶۹ محصول فعال است. یعنی اگر از طریق آن‌ها خرید نهایی انجام شود، ممکن است بخشی از مبلغ فروش به‌عنوان کمیسیون به این رسانه برسد. قیمت محصول برای خریدار به‌خاطر این لینک‌ها بیشتر نمی‌شود.</p>
+          <p>همه دکمه‌های خرید فعال‌اند و هیچ لینک معمولی‌ای به‌جای لینک همکاری قرار نگرفته است.</p>
         </article>
         <article class="info-card">
           <span class="cat-ic tint-amber"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span>
@@ -2109,7 +2123,7 @@ html[data-theme="light"] .hero-chips .icon{color:#047857}
         <article class="info-card">
           <span class="cat-ic tint-violet"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg></span>
           <h3>خرید در فروشگاه مقصد انجام می‌شود</h3>
-          <p>وقتی از یک لینک خرید فعال استفاده می‌کنی، ادامه مسیر خرید در فروشگاه مقصد انجام می‌شود و قوانین حریم خصوصی و شرایط خرید همان فروشگاه بر آن مرحله حاکم است. قبل از پرداخت، شرایط فروشگاه را در صفحه خودش بخوانید.</p>
+          <p>وقتی از یک لینک خرید استفاده می‌کنی، ادامه مسیر خرید در فروشگاه مقصد انجام می‌شود و قوانین حریم خصوصی و شرایط خرید همان فروشگاه بر آن مرحله حاکم است. قبل از پرداخت، شرایط فروشگاه را در صفحه خودش بخوانید.</p>
           <p>این سایت پاپ‌آپ تبلیغاتی و تبلیغات مزاحم ندارد تا خواندن راهنماها و استفاده از ابزارها بدون حواس‌پرتی انجام شود.</p>
         </article>
       </div>
@@ -2128,9 +2142,9 @@ html[data-theme="light"] .hero-chips .icon{color:#047857}
         <div class="media-row"><dt><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>موضوع رسانه</dt><dd>راهنمای خرید کامپیوتر گیمینگ (سیستم آماده، لپ‌تاپ، قطعات و کیس)، گوشی گیمینگ، موس، کیبورد، هدست، دسته و فرمان بازی، وسایل پلی‌استیشن و ایکس‌باکس و وسایل ماینکرفت (لگو، ساختنی، عروسک، دکوری، مدرسه، ستاپ و بازی فکری)؛ انتخاب بر اساس بودجه و مقایسه ویژگی‌های واقعی محصول‌ها</dd></div>
         <div class="media-row"><dt><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>مخاطب</dt><dd>گیمرها و ماینکرفت‌پلیرها، دانش‌آموزان و خانواده‌هایی که برای خرید وسیله گیمینگ دنبال راهنمای ساده، فارسی و صادقانه‌اند</dd></div>
         <div class="media-row"><dt><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>نوع محتوا</dt><dd>ابزار تعاملی انتخاب بر اساس بودجه، برنامه‌ریز ست گیمینگ، <span id="mediaProductCount">۱۶۹</span> محصول واقعی بررسی‌شده با قیمت و نکته احتیاط، آرشیو <span id="mediaGuideCount">۴۱</span> راهنمای خرید قابل جست‌وجو و فیلتر، چک‌لیست مقایسه، پرسش‌های پرتکرار و بخش شفافیت همکاری در فروش</dd></div>
-        <div class="media-row"><dt><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>روش به‌روزرسانی</dt><dd>قیمت و موجودی محصول‌ها با تاریخ بررسی نمایش داده می‌شود و لینک‌های خرید به‌تدریج فعال می‌شوند و فعلاً ۱۳۱ لینک همکاری در فروش از ۱۶۹ محصول فعال است؛ راهنماها و چک‌لیست‌ها بر اساس نیاز مخاطب و تغییر بازار به‌روز می‌شوند و محتوای جدید به آرشیو اضافه می‌شود</dd></div>
+        <div class="media-row"><dt><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>روش به‌روزرسانی</dt><dd>قیمت و موجودی محصول‌ها با تاریخ بررسی نمایش داده می‌شود و دکمه خرید هر ۱۶۹ محصول فعال است و همه لینک‌ها، لینک همکاری در فروش‌اند؛ راهنماها و چک‌لیست‌ها بر اساس نیاز مخاطب و تغییر بازار به‌روز می‌شوند و محتوای جدید به آرشیو اضافه می‌شود</dd></div>
         <div class="media-row"><dt><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>استقلال و تبلیغات</dt><dd>رسانه‌ای مستقل با هویت و طراحی خودش؛ بدون پاپ‌آپ و تبلیغات مزاحم، بدون استفاده از نام، لوگو، عکس یا ویدیوی دیجی‌کالا به‌عنوان محتوای خود و بدون قیمت، امتیاز یا موجودی ساختگی</dd></div>
-        <div class="media-row"><dt><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg>مدل همکاری</dt><dd>همکاری در فروش: لینک‌های خرید به‌تدریج اضافه می‌شوند و فعلاً ۱۳۱ لینک از ۱۶۹ محصول فعال است؛ خرید نهایی از طریق آن‌ها ممکن است کمیسیون ایجاد کند، بدون افزایش قیمت برای خریدار، و دکمه خرید بقیه محصول‌ها تا آماده شدن لینکشان غیرفعال است</dd></div>
+        <div class="media-row"><dt><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg>مدل همکاری</dt><dd>همکاری در فروش: دکمه خرید هر ۱۶۹ محصول فعال است؛ خرید نهایی از طریق آن‌ها ممکن است کمیسیون ایجاد کند، بدون افزایش قیمت برای خریدار</dd></div>
       </dl>
     </div>
   </section>
@@ -2152,8 +2166,8 @@ html[data-theme="light"] .hero-chips .icon{color:#047857}
           <p>دسته وسیله، نوع استفاده‌ت (ماینکرفت، بازی رقابتی یا بازی و مدرسه) و بازه بودجه‌ت رو انتخاب می‌کنی؛ ابزار اولویت خرید، چک‌لیست بررسی و نکته‌های دوری‌کردن رو نشون می‌ده و اگر در بودجه‌ت محصول بررسی‌شده‌ای در سایت باشد، همان را با قیمت بررسی‌شده معرفی می‌کند.</p>
         </details>
         <details>
-          <summary>لینک همکاری در فروش یعنی چی و چرا بیشتر دکمه‌های خرید فعلاً غیرفعالن؟<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
-          <p>لینک همکاری در فروش یعنی اگر از طریق لینک خرید سایت، خرید نهایی در فروشگاه انجام شود، ممکن است کمیسیون کوچکی به NovaGear برسد، بدون اینکه قیمت برای خریدار بیشتر شود. لینک‌های خرید به‌تدریج اضافه می‌شوند و فعلاً ۱۳۱ لینک همکاری در فروش از ۱۶۹ محصول فعال است؛ دکمه خرید بقیه محصول‌ها صادقانه با برچسب «لینک خرید به‌زودی اضافه می‌شود» غیرفعال‌اند و هیچ لینک معمولی‌ای جای آن‌ها گذاشته نشده است.</p>
+          <summary>لینک همکاری در فروش یعنی چی؟<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+          <p>لینک همکاری در فروش یعنی اگر از طریق لینک خرید سایت، خرید نهایی در فروشگاه انجام شود، ممکن است کمیسیون کوچکی به NovaGear برسد، بدون اینکه قیمت برای خریدار بیشتر شود. دکمه خرید هر ۱۶۹ محصول فعال است و همه لینک‌ها، لینک همکاری در فروش‌اند؛ هیچ لینک معمولی‌ای جای آن‌ها گذاشته نشده است.</p>
         </details>
         <details>
           <summary>قیمت‌های سایت چقدر دقیقن و ممکنه تغییر کنن؟<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
@@ -2177,7 +2191,7 @@ html[data-theme="light"] .hero-chips .icon{color:#047857}
         </details>
         <details>
           <summary>NovaGear فروشگاه است؟ خرید، ارسال و برگشت کالا با کیست؟<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
-          <p>نه، NovaGear فروشگاه نیست و خودش چیزی نمی‌فروشد؛ فقط راهنمای خرید است. محصول‌ها از دیجی‌کالا انتخاب شده‌اند و خرید، پرداخت، ارسال، گارانتی و برگشت کالا همه با دیجی‌کالا و فروشنده همان محصول است، نه NovaGear. لینک‌های خرید به‌تدریج فعال می‌شوند و فعلاً ۱۳۱ لینک همکاری در فروش از ۱۶۹ محصول فعال است؛ ممکن است سایت از خرید از طریق آن لینک‌ها کمیسیون بگیرد، بدون هیچ هزینه اضافه برای خریدار.</p>
+          <p>نه، NovaGear فروشگاه نیست و خودش چیزی نمی‌فروشد؛ فقط راهنمای خرید است. محصول‌ها از دیجی‌کالا انتخاب شده‌اند و خرید، پرداخت، ارسال، گارانتی و برگشت کالا همه با دیجی‌کالا و فروشنده همان محصول است، نه NovaGear. دکمه خرید هر ۱۶۹ محصول فعال است و همه لینک‌ها، لینک همکاری در فروش‌اند؛ ممکن است سایت از خرید از طریق آن لینک‌ها کمیسیون بگیرد، بدون هیچ هزینه اضافه برای خریدار.</p>
         </details>
       </div>
     </div>
@@ -2209,7 +2223,7 @@ html[data-theme="light"] .hero-chips .icon{color:#047857}
         </details>
         <details>
           <summary>لینک خرید و کمیسیون؛ بدون هزینه اضافه برای تو<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
-          <p>لینک‌های خرید به‌تدریج اضافه می‌شوند و فعلاً ۱۳۱ لینک همکاری در فروش از ۱۶۹ محصول فعال است. دکمه خرید بقیه محصول‌ها فعلاً غیرفعال است و رویش نوشته شده «لینک خرید به‌زودی اضافه می‌شود»؛ هیچ لینک معمولی‌ای جای آن‌ها گذاشته نشده است. یعنی اگر از طریق لینک این سایت در دیجی‌کالا خرید کنی، ممکن است بخشی از مبلغ فروش به‌عنوان کمیسیون به NovaGear برسد، بدون اینکه قیمت برای تو حتی یک تومان بیشتر شود. کمیسیون هیچ‌وقت دلیل پیشنهاد ما نیست؛ محصول بد را فقط به خاطر کمیسیون پیشنهاد نمی‌دهیم.</p>
+          <p>دکمه خرید هر ۱۶۹ محصول فعال است و همه لینک‌ها، لینک همکاری در فروش‌اند؛ هیچ لینک معمولی‌ای جای آن‌ها گذاشته نشده است. یعنی اگر از طریق لینک این سایت در دیجی‌کالا خرید کنی، ممکن است بخشی از مبلغ فروش به‌عنوان کمیسیون به NovaGear برسد، بدون اینکه قیمت برای تو حتی یک تومان بیشتر شود. کمیسیون هیچ‌وقت دلیل پیشنهاد ما نیست؛ محصول بد را فقط به خاطر کمیسیون پیشنهاد نمی‌دهیم.</p>
         </details>
         <details>
           <summary>چطور با بودجه، فیلتر و مقایسه انتخاب کنم؟<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
@@ -2276,24 +2290,8 @@ html[data-theme="light"] .hero-chips .icon{color:#047857}
 </footer>
 
 <script>
-/* ============================================================
-   لینک‌های همکاری در فروش (افیلیت) — بعد از ثبت‌نام با کمک
-   والدین، لینک اختصاصی هر دسته را اینجا بگذارید تا دکمه
-   خرید همان دسته فعال شود. تا وقتی خالی است، دکمه غیرفعال
-   می‌ماند و هیچ لینک معمولی‌ای به‌جای آن قرار نمی‌گیرد.
-   ============================================================ */
-var AFFILIATE_LINKS = {
-  playstation:"",
-  xbox:     "",
-  decor:    "",
-  computer: "",
-  mouse:    "",
-  keyboard: "",
-  headset:  "",
-  gamepad:  "",
-  minecraft:"",
-  phone:    ""
-};
+/* لینک همکاری در فروش هر محصول در affiliateLink همان محصول است؛
+   دکمه خرید هر ۱۶۹ محصول فعال است. */
 
 var CATEGORIES = {
   computer:{label:"کامپیوتر گیمینگ", icon:"i-computer", tint:"tint-sky",
@@ -2524,16 +2522,18 @@ function renderResult(){
   }
   var resBox=document.querySelector(".result");
   resBox.classList.remove("pop"); void resBox.offsetWidth; resBox.classList.add("pop");
-  var link=AFFILIATE_LINKS[state.cat];
+  var buyProduct=(rp && !rp.none) ? rp : (rp && rp.cheapest ? rp.cheapest : null);
+  var link=buyProduct ? buyProduct.affiliateLink : "";
   var btn=document.getElementById("buyBtn"), txt=document.getElementById("buyBtnText");
+  btn.disabled=false; btn.style.cursor="pointer";
   if(link){
-    btn.disabled=false; btn.style.cursor="pointer";
-    txt.textContent="مشاهده قیمت لحظه‌ای و خرید از دیجی‌کالا";
-    btn.onclick=function(){window.open(link,"_blank","noopener");};
+    txt.textContent=(rp && rp.none)
+      ? "خرید ارزان‌ترین گزینه این دسته از دیجی‌کالا"
+      : "مشاهده قیمت لحظه‌ای و خرید از دیجی‌کالا";
+    btn.onclick=function(){window.open(link,"_blank","noopener,noreferrer");};
   }else{
-    btn.disabled=true; btn.style.cursor="not-allowed";
-    txt.textContent="لینک خرید به‌زودی اضافه می‌شود";
-    btn.onclick=null;
+    txt.textContent="مشاهده پیشنهادهای واقعی و خرید";
+    btn.onclick=function(){document.getElementById("products").scrollIntoView({behavior:"smooth"});};
   }
 }
 
@@ -2577,6 +2577,11 @@ function renderCompare(k){
   });
   document.getElementById("verdictTitle").textContent="حکم نهایی "+CATEGORIES[k].label+": "+CATEGORIES[k].title;
   document.getElementById("verdictText").textContent=CATEGORIES[k].checklist[0]+"؛ و "+CATEGORIES[k].checklist[1]+".";
+  var verdictBtn=document.getElementById("verdictBuyBtn");
+  if(verdictBtn){ verdictBtn.onclick=function(){
+    if(typeof setProductFilter==="function") setProductFilter(k);
+    document.getElementById("products").scrollIntoView({behavior:"smooth"});
+  }; }
   var box=document.getElementById("compareBox"); box.innerHTML="";
   box.appendChild(el("div","compare-row head","<span>ویژگی مهم</span><span>چرا مهمه؟</span><span>نکته خرید</span>"));
   CATEGORIES[k].compare.forEach(function(row){
@@ -2759,10 +2764,8 @@ if("IntersectionObserver" in window){
 
 
 /* ===== real curated products (checked 22 Azar 1405) =====
-   sourceUrl = صفحه محصول در دیجی‌کالا (منبع بررسی و مقصد آینده لینک افیلیت).
-   این لینک‌ها معمولی‌اند و درآمدزا نیستند، پس به‌عنوان دکمه خرید نمایش داده
-   نمی‌شوند. بعد از ثبت‌نام افیلیو با کمک والدین، لینک اختصاصی هر محصول را
-   در affiliateLink همان محصول بگذارید تا دکمه‌اش فعال شود. */
+   source = صفحه محصول در دیجی‌کالا (منبع بررسی) و affiliateLink =
+   لینک همکاری در فروش همان محصول؛ دکمه خرید هر ۱۶۹ محصول فعال است. */
 var PRODUCTS = [
  {
   "cat": "mouse",
@@ -5505,6 +5508,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": true,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "گوشی گیمینگ سامسونگ گلکسی a17 galaxy a17 موبایل بازی اقتصادی",
+  "affiliateLink": "https://aflo.ir/hDiVIFNfMU",
   "source": "https://www.digikala.com/product/dkp-20490694/"
  },
  {
@@ -5527,6 +5531,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": true,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "گوشی گیمینگ اپل آیفون 16 iphone 16 موبایل بازی",
+  "affiliateLink": "https://aflo.ir/FoXNy72SHu",
   "source": "https://www.digikala.com/product/dkp-17986495/گوشی-موبایل-اپل-مدل-iphone-16-ch-دو-سیم-کارت-ظرفیت-128-گیگابایت-و-رم-8-گیگابایت/"
  },
  {
@@ -5549,6 +5554,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": true,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "گوشی گیمینگ اپل آیفون 17 پرو مکس iphone 17 pro max نات اکتیو esim موبایل بازی",
+  "affiliateLink": "https://aflo.ir/D2393aDfBd",
   "source": "https://www.digikala.com/product/dkp-20481188/گوشی-موبایل-اپل-مدل-iphone-17-pro-max-zaa-تک-سیم-کارت-esim-ظرفیت-256-گیگابایت-و-رم-12-گیگابایت-نات-اکتیو/"
  }
 ]);
@@ -5573,6 +5579,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "دکوری روباه ماینکرفت minecraft fox طرح ماینکرفت",
+  "affiliateLink": "https://aflo.ir/93P6ooAQqa",
   "source": "https://www.digikala.com/product/dkp-18174010/%D8%AF%DA%A9%D9%88%D8%B1%DB%8C-%D9%85%D8%AF%D9%84-%D8%B1%D9%88%D8%A8%D8%A7%D9%87-%D9%85%D8%A7%DB%8C%D9%86%DA%A9%D8%B1%D8%A7%D9%81%D8%AA/?product_id=18174010&variant_id=82034823",
   "origin": "طرح ماینکرفت"
  },
@@ -5595,6 +5602,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "استند رومیزی ماینکرافت mtk-tp6623 دکوری طرح ماینکرفت",
+  "affiliateLink": "https://aflo.ir/85OV7MpGxQ",
   "source": "https://www.digikala.com/product/dkp-20781208/%D8%A7%D8%B3%D8%AA%D9%86%D8%AF-%D8%B1%D9%88%D9%85%DB%8C%D8%B2%DB%8C-%D8%AA%D8%B2%DB%8C%DB%8C%D9%86%DB%8C-%D9%85%D8%AF%D9%84-%D9%85%D8%A7%DB%8C%D9%86%DA%A9%D8%B1%D8%A7%D9%81%D8%AA-%DA%A9%D8%AF-mtk-tp6623-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87-4-%D8%B9%D8%AF%D8%AF%DB%8C/?product_id=20781208&variant_id=73802583",
   "origin": "طرح ماینکرفت"
  },
@@ -5617,6 +5625,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "کاور قاب گوشی کالاف دیوتی tpu-009 آیفون 13 14 call of duty",
+  "affiliateLink": "https://aflo.ir/MmW3JxEvqM",
   "source": "https://www.digikala.com/product/dkp-15592577/%DA%A9%D8%A7%D9%88%D8%B1%20%D9%82%D8%A7%D8%A8%20%DA%AF%D8%A7%D8%B1%D8%AF%20%DA%AF%D9%88%D8%B4%DB%8C%20%D8%B7%D8%B1%D8%AD%20%DA%A9%D8%A7%D9%84%D8%A7%D9%81%20%D8%AF%DB%8C%D9%88%D8%AA%DB%8C%20%DA%A9%D8%AF%20TPU-009%20%D9%85%D9%86%D8%A7%D8%B3%D8%A8%20%20%D8%A8%D8%B1%D8%A7%DB%8C%20%DA%AF%D9%88%D8%B4%DB%8C%20%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84%20%D8%A7%D9%BE%D9%84%20IPHONE%2013%20%2014/"
  },
  {
@@ -5638,6 +5647,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "تابلو شاسی کالاف دیوتی call of duty 12-hz دکوری گیمینگ",
+  "affiliateLink": "https://aflo.ir/v3vbPnPkxF",
   "source": "https://www.digikala.com/product/dkp-5231217/%D8%AA%D8%A7%D8%A8%D9%84%D9%88-%D8%B4%D8%A7%D8%B3%DB%8C-%D8%B7%D8%B1%D8%AD-%DA%AF%DB%8C%D9%85-call-of-duty-%D8%A8%D8%A7%D8%B2%DB%8C-%DA%A9%D8%A7%D9%84%D8%A7%D9%81-%D8%AF%DB%8C%D9%88%D8%AA%DB%8C-%DA%A9%D8%AF12-hz/?product_id=5231217&variant_id=65938237"
  },
  {
@@ -5659,6 +5669,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "تابلو شاسی گوفی کالاف دیوتی call of duty siren spectre templar دکوری",
+  "affiliateLink": "https://aflo.ir/YC61kaaw0C",
   "source": "https://www.digikala.com/product/dkp-15992758/%D8%AA%D8%A7%D8%A8%D9%84%D9%88-%D8%B4%D8%A7%D8%B3%DB%8C-%DA%AF%D9%88%D9%81%DB%8C-%D9%85%D8%AF%D9%84-%DA%AF%DB%8C%D9%85-%D8%A8%D8%A7%D8%B2%DB%8C-%DA%A9%D8%A7%D9%84%D8%A7%D9%81-%D8%AF%DB%8C%D9%88%D8%AA%DB%8C-%D8%B7%D8%B1%D8%AD-call-of-duty-siren-spectre-templar-%DA%A9%D8%AF-cod/?product_id=15992758&variant_id=74369050"
  },
  {
@@ -5680,6 +5691,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "پیکسل گالری باجو کال آف دیوتی call of duty 25 بج دکوری",
+  "affiliateLink": "https://aflo.ir/64bXn55LNk",
   "source": "https://www.digikala.com/product/dkp-13278164/%D9%BE%DB%8C%DA%A9%D8%B3%D9%84-%DA%AF%D8%A7%D9%84%D8%B1%DB%8C-%D8%A8%D8%A7%D8%AC%D9%88-%D8%B7%D8%B1%D8%AD-%DA%A9%D8%A7%D9%84-%D8%A2%D9%81-%D8%AF%DB%8C%D9%88%D8%AA%DB%8C-%DA%A9%D8%AF-call-of-duty-25-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87-9-%D8%B9%D8%AF%D8%AF%DB%8C/?product_id=13278164&variant_id=78843217"
  }
 ]);
@@ -5705,6 +5717,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": true,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "خنک کننده گوشی پی های تک turbo cx07.5 فن گوشی گیمینگ موبایل",
+  "affiliateLink": "https://aflo.ir/n4Q2w3enfG",
   "source": "https://www.digikala.com/product/dkp-19402995/%D8%AE%D9%86%DA%A9-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DA%AF%D9%88%D8%B4%DB%8C-%D9%85%D9%88%D8%A8%D8%A7%DB%8C%D9%84-%D9%BE%DB%8C-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D9%85%D8%AF%D9%84-turbo-cx075/?product_id=19402995&variant_id=68351461"
  },
  {
@@ -5726,6 +5739,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "دسته بازی پابجی ممو ak-66 تریگر موبایل pubg memo",
+  "affiliateLink": "https://aflo.ir/5qdQOTODwO",
   "source": "https://www.digikala.com/product/dkp-8548686/%D8%AF%D8%B3%D8%AA%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-pubg-%D9%85%D9%85%D9%88-%D9%85%D8%AF%D9%84-ak-66/?product_id=8548686&variant_id=92378136"
  },
  {
@@ -5748,6 +5762,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "دسته بازی پابجی ممو ak66 آستین انگشت تریگر موبایل pubg memo",
+  "affiliateLink": "https://aflo.ir/ouGpcgxQFS",
   "source": "https://www.digikala.com/product/dkp-3730774/%D8%AF%D8%B3%D8%AA%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-pubg-%D9%85%D9%85%D9%88-%D9%85%D8%AF%D9%84-ak66-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%A2%D8%B3%D8%AA%DB%8C%D9%86-%DA%A9%D9%86%D8%AA%D8%B1%D9%84-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D8%A7%D9%86%DA%AF%D8%B4%D8%AA/?product_id=3730774&variant_id=92323800"
  }
 ]);
@@ -5772,6 +5787,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": true,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "دسته بازی پابجی راسین rasin آستین انگشت تریگر موبایل pubg",
+  "affiliateLink": "https://aflo.ir/b6Kv8rh4e4",
   "source": "https://www.digikala.com/product/dkp-4306866/%D8%AF%D8%B3%D8%AA%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-pubg-%D9%85%D8%AF%D9%84-rasin-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%A2%D8%B3%D8%AA%DB%8C%D9%86-%DA%A9%D9%86%D8%AA%D8%B1%D9%84-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D8%A7%D9%86%DA%AF%D8%B4%D8%AA/?product_id=4306866&variant_id=92691830"
  },
  {
@@ -5793,6 +5809,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "دسته بازی پلی استیشن 4 مدل ps5 طرح متفرقه ps4 controller",
+  "affiliateLink": "https://aflo.ir/zyAVXIZ1ag",
   "source": "https://www.digikala.com/product/dkp-17796220/%D8%AF%D8%B3%D8%AA%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%BE%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%DB%8C%D8%B4%D9%86-%DB%B4-%D9%85%D8%AF%D9%84-ps5/?product_id=17796220&variant_id=93090577"
  },
  {
@@ -5815,6 +5832,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": true,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "دسته بازی پابجی ایکس او xo-h10 فن خنک کننده موبایل pubg",
+  "affiliateLink": "https://aflo.ir/jT5RKAAD7c",
   "source": "https://www.digikala.com/product/dkp-3296177/%D8%AF%D8%B3%D8%AA%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-pubg-%D8%A7%DB%8C%DA%A9%D8%B3-%D8%A7%D9%88-%D9%85%D8%AF%D9%84-xo-h10/?product_id=3296177&variant_id=35914904"
  }
 ]);
@@ -5840,6 +5858,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "دسته بازی پابجی g-p1 دستکش انگشت تریگر موبایل pubg",
+  "affiliateLink": "https://aflo.ir/F8ZZSyafRY",
   "source": "https://www.digikala.com/product/dkp-5597656/%D8%AF%D8%B3%D8%AA%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-pubg-%D9%85%D8%AF%D9%84-g-p1-%D8%A8%D9%87-%D9%85%D8%B1%D8%A7%D9%87-%D8%AF%D8%B3%D8%AA%DA%A9%D8%B4-%DA%A9%D9%86%D8%AA%D8%B1%D9%84-%DA%A9%D9%86%D8%AF%D9%87-%D8%A7%D9%86%DA%AF%D8%B4%D8%AA/?product_id=5597656&variant_id=71873038"
  }
 ]);
@@ -5864,6 +5883,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "محافظ کابل شارژر وال کیس آواکادو اپل 20w آیفون",
+  "affiliateLink": "https://aflo.ir/sLMQIM8g46",
   "source": "https://www.digikala.com/product/dkp-16911630/%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%DA%A9%D8%A7%D8%A8%D9%84-%D9%88-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-%D9%88%D8%A7%D9%84-%DA%A9%DB%8C%D8%B3-%D8%B7%D8%B1%D8%AD-%D8%A2%D9%88%D8%A7%DA%A9%D8%A7%D8%AF%D9%88-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-20w-%D8%A7%D9%BE%D9%84/?product_id=16911630&variant_id=67660440"
  },
  {
@@ -5885,6 +5905,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "محافظ کابل شارژر وال کیس بیبی یودا اپل 20w آیفون baby yoda",
+  "affiliateLink": "https://aflo.ir/6p21VDElYs",
   "source": "https://www.digikala.com/product/dkp-16911539/%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%DA%A9%D8%A7%D8%A8%D9%84-%D9%88-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-%D9%88%D8%A7%D9%84-%DA%A9%DB%8C%D8%B3-%D8%B7%D8%B1%D8%AD-%D8%A8%DB%8C%D8%A8%DB%8C-%DB%8C%D9%88%D8%AF%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%B4%D8%A7%D8%B1%DA%98%D8%B1-20w-%D8%A7%D9%BE%D9%84/?product_id=16911539&variant_id=81863854"
  }
 ]);
@@ -5909,6 +5930,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "دفتر خندالو فری فایر free fire f2522 لیست خرید",
+  "affiliateLink": "https://aflo.ir/O4NH9v5gTk",
   "source": "https://www.digikala.com/product/dkp-16702628/%D8%AF%D9%81%D8%AA%D8%B1-%D9%84%DB%8C%D8%B3%D8%AA-%D8%AE%D8%B1%DB%8C%D8%AF-50-%D8%A8%D8%B1%DA%AF-%D8%AE%D9%86%D8%AF%D8%A7%D9%84%D9%88-%D8%B7%D8%B1%D8%AD-free-fire-%DA%A9%D8%AF-f2522/?product_id=16702628&variant_id=58197172"
  },
  {
@@ -5930,6 +5952,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "برچسب اسکین پلی استیشن 5 اسلیم هاماگراف اسپایدرمن spider man",
+  "affiliateLink": "https://aflo.ir/XAhxmAnoiy",
   "source": "https://www.digikala.com/product/dkp-15375632/%D8%A8%D8%B1%DA%86%D8%B3%D8%A8-%DA%A9%D9%86%D8%B3%D9%88%D9%84-%D9%BE%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%DB%8C%D8%B4%D9%86-5-%D8%A7%D8%B3%D9%84%DB%8C%D9%85-%D9%87%D8%A7%D9%85%D8%A7%DA%AF%D8%B1%D8%A7%D9%81-%D9%85%D8%AF%D9%84-spider-man-bundle-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87-%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84/?product_id=15375632&variant_id=53024798"
  },
  {
@@ -5951,6 +5974,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "پایه نگهدارنده دسته پلی استیشن 5 هاریکا harika",
+  "affiliateLink": "https://aflo.ir/u7XHZ2aO76",
   "source": "https://www.digikala.com/product/dkp-18749354/%D9%BE%D8%A7%DB%8C%D9%87-%D9%86%DA%AF%D9%87%D8%AF%D8%A7%D8%B1%D9%86%D8%AF%D9%87-%D8%AF%D8%B3%D8%AA%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%BE%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%DB%8C%D8%B4%D9%86-5-%D9%85%D8%AF%D9%84-harika/?product_id=18749354&variant_id=81523741"
  },
  {
@@ -5972,6 +5996,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "برچسب تاچ پد پلی استیشن 5 رد دد red dead redemption",
+  "affiliateLink": "https://aflo.ir/FAH9BbLVqI",
   "source": "https://www.digikala.com/product/dkp-16956823/%D8%A8%D8%B1%DA%86%D8%B3%D8%A8-%D8%AA%D8%A7%DA%86-%D9%BE%D8%AF-%DA%A9%D9%86%D8%B3%D9%88%D9%84-%D9%BE%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%DB%8C%D8%B4%D9%86-5-%D8%B7%D8%B1%D8%AD-read-dead-redemption-2-console-ps5-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87-%D8%AF%D9%88-%D8%B9%D8%AF%D8%AF%DB%8C/?product_id=16956823&variant_id=91980091"
  },
  {
@@ -5993,6 +6018,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "روکش آنالوگ دسته پلی استیشن skeleton11 اسکلتون",
+  "affiliateLink": "https://aflo.ir/UdJXmXS2AM",
   "source": "https://www.digikala.com/product/dkp-16374036/%D8%B1%D9%88%DA%A9%D8%B4-%D8%A2%D9%86%D8%A7%D9%84%D9%88%DA%AF-%D8%AF%D8%B3%D8%AA%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%BE%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%DB%8C%D8%B4%D9%86-%D9%85%D8%AF%D9%84-skeleton11-%D8%A8%D8%B3%D8%AA%D9%87-%D8%AF%D9%88-%D8%B9%D8%AF%D8%AF%DB%8C/?product_id=16374036&variant_id=71728087"
  },
  {
@@ -6014,6 +6040,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "محافظ دسته پلی استیشن 5 کریستالی cr005 شفاف",
+  "affiliateLink": "https://aflo.ir/3d1m4pIyeQ",
   "source": "https://www.digikala.com/product/dkp-13863899/%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D8%AF%D8%B3%D8%AA%D9%87-%D9%BE%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%DB%8C%D8%B4%D9%86-5-%D9%85%D8%AF%D9%84-%DA%A9%D8%B1%DB%8C%D8%B3%D8%AA%D8%A7%D9%84%DB%8C-cr005/?product_id=13863899&variant_id=91788770"
  },
  {
@@ -6036,6 +6063,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "پایه نگهدارنده دسته ماینکرفت minecraft",
+  "affiliateLink": "https://aflo.ir/rtrODTCQWp",
   "source": "https://www.digikala.com/product/dkp-21784997/%D9%BE%D8%A7%DB%8C%D9%87-%D9%86%DA%AF%D9%87%D8%AF%D8%A7%D8%B1%D9%86%D8%AF%D9%87-%D8%AF%D8%B3%D8%AA%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%85%D8%AF%D9%84-%D9%85%D8%A7%DB%8C%D9%86%DA%A9%D8%B1%D9%81%D8%AA/?product_id=21784997&variant_id=79201278"
  },
  {
@@ -6057,6 +6085,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "محافظ دسته ایکس باکس وان xbox one کد 11",
+  "affiliateLink": "https://aflo.ir/ZUC74MlBMO",
   "source": "https://www.digikala.com/product/dkp-22888550/%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D8%AF%D8%B3%D8%AA%D9%87-%D8%A7%DB%8C%DA%A9%D8%B3-%D8%A8%D8%A7%DA%A9%D8%B3-%D9%88%D8%A7%D9%86-%DA%9%D8%AF-11/?product_id=22888550&variant_id=84377170"
  },
  {
@@ -6078,6 +6107,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "آنالوگ دسته پلی استیشن 4 alps یدکی تعمیر",
+  "affiliateLink": "https://aflo.ir/vexuPMUkTf",
   "source": "https://www.digikala.com/product/dkp-2679570/%D8%A2%D9%86%D8%A7%D9%84%D9%88%DA%AF-%D8%AF%D8%B3%D8%AA%D9%87-%D9%BE%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%DB%8C%D8%B4%D9%86-4-%D9%85%D8%AF%D9%84-alps/?product_id=2679570&variant_id=82717741"
  },
  {
@@ -6099,6 +6129,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "برچسب اسکین پلی استیشن 5 فت کایمون gta v p5f036",
+  "affiliateLink": "https://aflo.ir/36M0eJroiY",
   "source": "https://www.digikala.com/product/dkp-22852008/%D8%A8%D8%B1%DA%86%D8%B3%D8%A8-%DA%A9%D9%86%D8%B3%D9%88%D9%84-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%BE%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%DB%8C%D8%B4%D9%86-5-%D9%81%D8%AA-%DA%A9%D8%A7%DB%8C%D9%85%D9%88%D9%86-%D9%85%D8%AF%D9%84-gta-v-%DA%A9%D8%AF-p5f036/?product_id=22852008&variant_id=84292890"
  },
  {
@@ -6120,6 +6151,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "پایه نگهدارنده دسته کفش پا به پا پلی استیشن",
+  "affiliateLink": "https://aflo.ir/8OLmBOliw2",
   "source": "https://www.digikala.com/product/dkp-21154291/%D9%BE%D8%A7%DB%8C%D9%87-%D9%86%DA%AF%D9%87-%D8%AF%D8%A7%D8%B1%D9%86%D8%AF%D9%87-%D8%AF%D8%B3%D8%AA%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%85%D8%AF%D9%84-%DA%A9%D9%81%D8%B4-%D9%BE%D8%A7-%D8%A8%D9%87-%D9%BE%D8%A7/?product_id=21154291&variant_id=75612226"
  },
  {
@@ -6141,6 +6173,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "پایه نگهدارنده دسته گوست ghost پلی استیشن",
+  "affiliateLink": "https://aflo.ir/rf7efEVrng",
   "source": "https://www.digikala.com/product/dkp-20639939/%D9%BE%D8%A7%DB%8C%D9%87-%D9%86%DA%AF%D9%87%D8%AF%D8%A7%D8%B1%D9%86%D8%AF%D9%87-%D8%AF%D8%B3%D8%AA%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%BE%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%DB%8C%D8%B4%D9%86-%D9%85%D8%AF%D9%84-%DA%AF%D9%88%D8%B3%D8%AA/?product_id=20639939&variant_id=84854400"
  },
  {
@@ -6162,6 +6195,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "نگهدارنده دسته پلی استیشن 4 جمجمه skull",
+  "affiliateLink": "https://aflo.ir/V3nNAJlnAD",
   "source": "https://www.digikala.com/product/dkp-22882060/%D9%86%DA%AF%D9%87%D8%AF%D8%A7%D8%B1%D9%86%D8%AF%D9%87-%D8%AF%D8%B3%D8%AA%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-ps4-%D9%85%D8%AF%D9%84-%D8%AC%D9%85%D8%AC%D9%85%D9%87-%D8%B3%DB%8C%D8%A7%D9%87/?product_id=22882060&variant_id=84567357"
  },
  {
@@ -6183,6 +6217,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "پایه نگهدارنده دسته سامورایی samurai",
+  "affiliateLink": "https://aflo.ir/14PGOzmJ4H",
   "source": "https://www.digikala.com/product/dkp-21741489/%D9%BE%D8%A7%DB%8C%D9%87-%D9%86%DA%AF%D9%87%D8%AF%D8%A7%D8%B1%D9%86%D8%AF%D9%87-%D8%AF%D8%B3%D8%AA%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%85%D8%AF%D9%84-samurai/?product_id=21741489&variant_id=78849106"
  },
  {
@@ -6204,6 +6239,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "برچسب اسکین پلی استیشن 4 پرو ونسونی mix2",
+  "affiliateLink": "https://aflo.ir/O8hAo54SST",
   "source": "https://www.digikala.com/product/dkp-281732/%D8%A8%D8%B1%DA%86%D8%B3%D8%A8-%D8%A7%D9%81%D9%82%DB%8C-%D9%BE%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%D9%8C%D8%B4%D9%86-4-%D9%BE%D8%B1%D9%88-%D9%88%D9%86%D8%B3%D9%88%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-mix2/?product_id=281732&variant_id=74285815"
  },
  {
@@ -6225,6 +6261,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "برچسب اسکین پلی استیشن 5 رگناروک ragnarok دیسک خور",
+  "affiliateLink": "https://aflo.ir/e1qZhZNWh1",
   "source": "https://www.digikala.com/product/dkp-10543977/%D8%A8%D8%B1%DA%86%D8%B3%D8%A8-%DA%A9%D9%86%D8%B3%D9%88%D9%84-%D9%88-%D8%AF%D8%B3%D8%AA%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%88-%D9%87%D8%AF%D9%81%D9%88%D9%86-ps5-%D9%85%D8%AF%D9%84-ragnarok-%D9%85%D8%A7%D8%AA-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87-%D8%AF%DB%8C%D8%B3%DA%A9-%D8%AE%D9%88%D8%B1/?product_id=10543977&variant_id=37817687"
  },
  {
@@ -6246,6 +6283,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "آیکون لایت آتش اژدها got دکوری چراغ",
+  "affiliateLink": "https://aflo.ir/ejAu5pzrb2",
   "source": "https://www.digikala.com/product/dkp-22376454/%D8%A2%DB%8C%DA%A9%D9%88%D9%86-%D9%84%D8%A7%DB%8C%D8%AA-%D8%B7%D8%B1%D8%AD-%D8%A2%D8%AA%D8%B4-%D8%A7%DA%98%D8%AF%D9%87%D8%A7-%D9%85%D8%AF%D9%84-got/?product_id=22376454&variant_id=82456458"
  },
  {
@@ -6268,6 +6306,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "لایت باکس ماینکرفت minecraft ore tea چراغ دکوری",
+  "affiliateLink": "https://aflo.ir/SvQ1iU0pgf",
   "source": "https://www.digikala.com/product/dkp-21206860/%D9%84%D8%A7%DB%8C%D8%AA-%D8%A8%D8%A7%DA%A9%D8%B3-%DA%AF%DB%8C%D9%85%DB%8C%D9%86%DA%AF-%D9%85%D8%AF%D9%84-minecraft-ore-tea/?product_id=21206860&variant_id=75899579"
  },
  {
@@ -6289,6 +6328,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "پایه نگهدارنده دسته گرگ پلی استیشن ایکس باکس wolf",
+  "affiliateLink": "https://aflo.ir/CgeoBRI51T",
   "source": "https://www.digikala.com/product/dkp-18913503/%D9%BE%D8%A7%DB%8C%D9%87-%D9%86%DA%AF%D9%87%D8%AF%D8%A7%D8%B1%D9%86%D8%AF%D9%87-%D8%AF%D8%B3%D8%AA%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%BE%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%DB%8C%D8%B4%D9%86-%D9%88-%D8%A7%DB%8C%DA%A9%D8%B3-%D8%A8%D8%A7%DA%A9%D8%B3-%D8%B7%D8%B1%D8%AD-%DA%AF%D8%B1%DA%AF-%D9%85%D8%AF%D9%84-xbox-xs-ps54/?product_id=18913503&variant_id=72382097"
  },
  {
@@ -6310,6 +6350,7 @@ PRODUCTS.push.apply(PRODUCTS, [
   "video": null,
   "checked": "۲۳ آذر ۱۴۰۵",
   "keywords": "پایه نگهدارنده دسته ps5 فابریو دارک لرد dark lord",
+  "affiliateLink": "https://aflo.ir/u0MU44SVMf",
   "source": "https://www.digikala.com/product/dkp-23125638/%D9%BE%D8%A7%DB%8C%D9%87-%D9%86%DA%AF%D9%87%D8%AF%D8%A7%D8%B1%D9%86%D8%AF%D9%87-%D8%AF%D8%B3%D8%AA%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-ps5-%D9%81%D8%A7%D8%A8%D8%B1%DB%8C%D9%88-%D9%85%D8%AF%D9%84-%D8%AF%D8%A7%D8%B1%DA%A9-%D9%84%D8%B1%D8%AF/?product_id=23125638&variant_id=90376609"
  }
 ]);
@@ -6362,9 +6403,7 @@ function renderProducts(){
         '<ul class="specs">'+pr.specs.map(function(sp){return '<li>'+iconSvg("i-check")+'<span>'+sp+'</span></li>';}).join("")+'</ul>'+
         '<div class="best-for"><b>مناسب برای:</b> '+pr.best+'</div>'+
         '<div class="caution">'+iconSvg("i-alert")+'<span><b>حواست باشه:</b> '+pr.caution+'</span></div>'+
-        (pr.affiliateLink
-          ? '<a class="btn btn-primary buy-btn" style="justify-content:center" href="'+pr.affiliateLink+'" target="_blank" rel="nofollow sponsored noopener">'+iconSvg("i-cart")+'خرید از دیجی‌کالا</a>'
-          : '<button type="button" class="btn buy-btn" disabled>'+iconSvg("i-cart")+'لینک خرید به‌زودی اضافه می‌شود</button>')+
+        '<a class="btn btn-primary buy-btn" style="justify-content:center" href="'+pr.affiliateLink+'" target="_blank" rel="nofollow sponsored noopener">'+iconSvg("i-cart")+'خرید از دیجی‌کالا</a>'+
       '</div>');
     grid.appendChild(card);
   });
