@@ -1506,6 +1506,147 @@ section{padding-top:52px}
   .winter-gear .icon{width:25px;height:25px}
   .product-grid{gap:10px}
 }
+
+/* ===== winter finish: no autumn orange left in the winter theme =====
+   Every warm accent (amber/coral/orange-red) becomes ice blue, turquoise
+   or snow white while data-season="winter". Autumn keeps its orange. */
+html[data-season="winter"]{
+  --accent:#38bdf8; --coral:#2dd4bf;
+  --panel-ink:#eef7ff; --panel-muted:#b9d2e6; --panel-accent:#7fd4ff;
+  --panel-bg:radial-gradient(760px 460px at 8% -12%,rgba(127,212,255,.34),transparent 62%),
+    radial-gradient(620px 420px at 96% 112%,rgba(191,233,255,.20),transparent 62%),
+    radial-gradient(520px 380px at 62% 118%,rgba(45,212,191,.18),transparent 65%),
+    linear-gradient(155deg,#06121f,#0a1e33 45%,#0e2c47);
+  --panel-card:rgba(255,255,255,.08); --panel-card-hover:rgba(255,255,255,.15);
+  --panel-border:rgba(127,212,255,.40); --panel-soft:rgba(56,189,248,.16);
+  --panel-icon-bg:rgba(6,18,31,.55);
+  --panel-eyebrow-bg:rgba(127,212,255,.14); --panel-eyebrow-ink:#d6f0ff;
+  --panel-warn-bg:rgba(56,189,248,.14); --panel-warn-ink:#e2f4ff; --panel-warn-border:rgba(127,212,255,.45);
+  --panel-avoid:#dff3ff; --panel-grid:rgba(127,212,255,.08); --panel-wm:rgba(127,212,255,.10);
+  --panel-head:linear-gradient(90deg,#0a1e33,#12456e); --panel-shadow:0 26px 54px rgba(2,18,32,.45);
+}
+/* main call-to-action buttons: amber -> ice blue */
+html[data-season="winter"] .btn-primary{background:linear-gradient(135deg,#38bdf8,#0369a1);color:#ffffff;
+  box-shadow:0 14px 34px rgba(2,132,199,.40),inset 0 1px 0 rgba(255,255,255,.55)}
+html[data-season="winter"] .btn-primary:hover{box-shadow:0 18px 40px rgba(2,132,199,.52),inset 0 1px 0 rgba(255,255,255,.55)}
+/* buy buttons: orange-red -> turquoise/blue */
+html[data-season="winter"] .buy-btn,html[data-season="winter"] .product .buy-btn,
+html[data-season="winter"] .result .buy-btn,html[data-season="winter"] .compare-verdict .buy-btn{
+  background:linear-gradient(135deg,#06b6d4,#0284c7 45%,#2563eb);color:#ffffff;
+  border-color:rgba(255,255,255,.40);
+  box-shadow:0 14px 32px rgba(2,132,199,.45),0 4px 14px rgba(6,182,212,.35),inset 0 1px 0 rgba(255,255,255,.45);
+  text-shadow:0 1px 2px rgba(2,32,54,.35)}
+html[data-season="winter"] .buy-btn:hover,html[data-season="winter"] .product .buy-btn:hover,
+html[data-season="winter"] .result .buy-btn:hover,html[data-season="winter"] .compare-verdict .buy-btn:hover{
+  background:linear-gradient(135deg,#22d3ee,#0ea5e9 45%,#3b82f6);color:#ffffff;
+  box-shadow:0 18px 40px rgba(2,132,199,.55),0 6px 18px rgba(6,182,212,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+/* amber pills and badges -> snow/ice with deep blue text */
+html[data-season="winter"] .setup-head span,html[data-season="winter"] .result-tag,
+html[data-season="winter"] .priority li::before,html[data-season="winter"] .tier{
+  background:linear-gradient(135deg,#ffffff,#bfe9ff);color:#075985;
+  box-shadow:0 8px 20px rgba(56,189,248,.35)}
+html[data-season="winter"] .season-badge,html[data-season="winter"] .rp-badge{color:#07304d}
+html[data-season="winter"] .sticky-cta a{background:linear-gradient(135deg,#ffffff,#bfe9ff);color:#075985;
+  box-shadow:0 10px 26px rgba(56,189,248,.40)}
+/* slogans and highlighted words */
+html[data-season="winter"] .hero-slogan{background:linear-gradient(92deg,#bfe9ff,#7fd4ff 42%,#5eead4);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-season="winter"] .hero-slogan::after{background:linear-gradient(90deg,#7fd4ff,#5eead4)}
+html[data-season="winter"] .banner-carousel .banner-slide p.banner-slogan{color:#bfe9ff}
+html[data-season="winter"] .verdict b{color:#bfe9ff}
+/* icons that were amber/coral */
+html[data-season="winter"] .how-step .icon{color:#7fd4ff;background:rgba(56,189,248,.14);
+  border-color:rgba(127,212,255,.40);box-shadow:0 0 24px rgba(56,189,248,.25)}
+html[data-season="winter"] .g-amber{color:#7fd4ff;box-shadow:0 0 22px rgba(56,189,248,.30)}
+html[data-season="winter"] .g-coral{color:#5eead4;box-shadow:0 0 22px rgba(45,212,191,.30)}
+html[data-season="winter"] .tint-amber{background:linear-gradient(145deg,rgba(56,189,248,.30),rgba(56,189,248,.12));color:#7fd4ff}
+html[data-season="winter"] .tint-coral{background:linear-gradient(145deg,rgba(45,212,191,.28),rgba(45,212,191,.12));color:#5eead4}
+html[data-season="winter"][data-theme="light"] .tint-amber{color:#0369a1}
+html[data-season="winter"][data-theme="light"] .tint-coral{color:#0f766e}
+html[data-season="winter"] .fit-no h5 .icon,html[data-season="winter"] .avoid-list .icon{color:#7fd4ff}
+/* prices, discounts and stock badges */
+html[data-season="winter"] .discount{color:#7fd4ff}
+html[data-season="winter"] .rp-disc{color:#7fd4ff}
+html[data-season="winter"] .badge-stock,html[data-season="winter"] .badge-generic{color:#7fd4ff}
+html[data-season="winter"] .products-note .icon{color:#7fd4ff}
+html[data-season="winter"][data-theme="light"] .discount,
+html[data-season="winter"][data-theme="light"] .rp-disc,
+html[data-season="winter"][data-theme="light"] .badge-stock,
+html[data-season="winter"][data-theme="light"] .badge-generic,
+html[data-season="winter"][data-theme="light"] .products-note .icon{color:#0369a1}
+html[data-season="winter"] .res-product .rp-price,
+html[data-season="winter"] .result .mini-card .rp-price{color:#bfe9ff}
+html[data-season="winter"] .result .mini-card{border-color:rgba(127,212,255,.45)}
+html[data-season="winter"] .result .mini-note,html[data-season="winter"] .result .mini-all{color:#7fd4ff}
+/* sample-photo note and placeholder visuals */
+html[data-season="winter"] .photo-note.sample{background:rgba(6,32,52,.85);border-color:rgba(127,212,255,.70)}
+html[data-season="winter"] .pv-keyboard{background:linear-gradient(140deg,#0a1e33,#0369a1 55%,#38bdf8)}
+html[data-season="winter"] .pv-headset{background:linear-gradient(140deg,#06283d,#0e7490 60%,#2dd4bf)}
+html[data-season="winter"] .pv-decor{background:linear-gradient(140deg,#0a1e33,#0369a1 55%,#7fd4ff)}
+/* budget allocation bars: amber/coral segments -> ice/turquoise */
+html[data-season="winter"] .alloc-row .fill[data-c="#f5b301"]{background:linear-gradient(90deg,#38bdf8,#38bdf8cc)!important}
+html[data-season="winter"] .alloc-row .fill[data-c="#ff6b4a"]{background:linear-gradient(90deg,#2dd4bf,#2dd4bfcc)!important}
+/* small leaf markers become snowballs, banner focus ring turns icy */
+html[data-season="winter"] .kicker::before,html[data-season="winter"] .carousel-head h3::before{
+  border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffffff,#bfe9ff 70%);transform:none}
+html[data-season="winter"] .banner-carousel .banner-btn:focus-visible,
+html[data-season="winter"] .banner-carousel .banner-dot:focus-visible{outline-color:#7fd4ff}
+
+/* ===== short category bar: PlayStation + arrow, the rest in a dropdown ===== */
+header{z-index:80}
+.menu-btn{display:none}
+.nav-links{overflow:visible}
+.cat-menu{position:relative;display:inline-flex;align-items:center;gap:3px;
+  background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.cat-menu .cat-main{font-weight:900;color:var(--ink);padding:8px 16px;border-radius:999px;white-space:nowrap;text-decoration:none}
+.cat-menu .cat-main:hover{background:transparent;color:var(--brand)}
+html[data-theme="light"] .cat-menu .cat-main{color:var(--ink)}
+.cat-main-btn{background:none;border:0;font:inherit;cursor:pointer}
+.cat-arrow{width:38px;height:38px;flex:none;border:0;border-radius:50%;background:var(--brand);color:#ffffff;
+  display:grid;place-items:center;transition:background .18s,transform .18s}
+.cat-arrow:hover{background:var(--brand2)}
+.cat-arrow:active{transform:scale(.94)}
+.cat-arrow .icon{width:20px;height:20px;transform:rotate(-90deg);transition:transform .22s}
+.cat-menu.open .cat-arrow .icon{transform:rotate(90deg)}
+.cat-dropdown{position:absolute;top:calc(100% + 10px);inset-inline-start:0;z-index:70;min-width:238px;
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:8px;display:grid;gap:2px}
+.cat-dropdown[hidden]{display:none}
+.cat-dropdown a,.cat-dropdown button{display:block;width:100%;text-align:right;padding:10px 14px;border-radius:12px;font-weight:700;
+  color:var(--ink);text-decoration:none;white-space:nowrap;background:none;border:0;font:inherit;cursor:pointer}
+html[data-theme="light"] .cat-dropdown a,html[data-theme="light"] .cat-dropdown button{color:var(--ink)}
+.cat-dropdown a:hover,.cat-dropdown button:hover{background:var(--surface2);color:var(--brand)}
+/* the same short picker replaces every long category row on the page */
+.cat-picker{z-index:30;margin:4px 0 16px}
+.foot-links .cat-picker{margin:0}
+.cat-picker--up .cat-dropdown{top:auto;bottom:calc(100% + 10px)}
+#productTabs,#catCards{display:none}
+.cat-sep{height:1px;background:var(--line);margin:6px 8px}
+@media (max-width:920px){
+  html[data-theme] .nav-links{display:flex;position:static;background:none;border:0;padding:0;box-shadow:none}
+  .nav-links .cat-main{padding:7px 12px;font-size:.9rem}
+  .cat-arrow{width:36px;height:36px}
+  .nav-links .cat-dropdown{position:fixed;top:76px;inset-inline:16px;min-width:0;max-height:calc(100dvh - 100px);overflow-y:auto}
+  .cat-picker .cat-dropdown{max-height:calc(100dvh - 120px);overflow-y:auto}
+}
+
+/* ===== winter snowfall + its on/off button ===== */
+#snowCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45;display:none}
+html[data-season="winter"] #snowCanvas{display:block}
+html.snow-off #snowCanvas{display:none}
+.snow-toggle{display:none;position:fixed;inset-inline-start:16px;z-index:65;align-items:center;gap:8px;
+  bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  border:1.5px solid rgba(127,212,255,.65);background:rgba(6,24,40,.85);color:#eaf7ff;
+  font-weight:900;font-size:.92rem;border-radius:999px;padding:11px 18px;min-height:48px;
+  box-shadow:0 12px 30px rgba(2,24,38,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:transform .18s,background .18s}
+.snow-toggle:hover{transform:translateY(-2px)}
+.snow-toggle:active{transform:scale(.96)}
+html[data-season="winter"] .snow-toggle{display:inline-flex}
+html[data-theme="light"] .snow-toggle{background:rgba(255,255,255,.92);color:#075985;border-color:#7fd4ff}
+@media (max-width:920px){
+  .snow-toggle{bottom:calc(94px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
 </style>
 </head>
 <body>
@@ -1554,21 +1695,31 @@ section{padding-top:52px}
       <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
     </button>
     <nav class="nav-links" id="navLinks" aria-label="بخش‌های سایت">
-      <a href="#products" data-nav-cat="playstation">پلی‌استیشن</a>
-      <a href="#products" data-nav-cat="xbox">ایکس‌باکس</a>
-      <a href="#products" data-nav-cat="computer">کامپیوتر گیمینگ</a>
-      <a href="#products" data-nav-cat="phone">گوشی گیمینگ</a>
-      <a href="#products" data-nav-cat="mouse">موس گیمینگ</a>
-      <a href="#products" data-nav-cat="keyboard">کیبورد گیمینگ</a>
-      <a href="#products" data-nav-cat="minecraft">وسایل ماینکرفت</a>
-      <a href="#products" data-nav-cat="gold">طلا و جواهر</a>
-      <a class="nav-extra" href="#finder">با بودجه‌م چی بخرم؟</a>
-      <a class="nav-extra" href="#products">محصول‌های واقعی</a>
-      <a class="nav-extra" href="#archive">آرشیو راهنمای خرید</a>
-      <a class="nav-extra" href="#about">درباره ما</a>
-      <a class="nav-extra" href="#disclosure">شفافیت همکاری</a>
-      <a href="#faq">پرسش‌های پرتکرار</a>
-      <a href="#info">توضیحات</a>
+      <span class="cat-menu" id="catMenu">
+        <a class="cat-main" href="#products" data-nav-cat="playstation">پلی‌استیشن</a>
+        <button type="button" class="cat-arrow" id="catMenuBtn" aria-label="باز کردن فهرست همهٔ دسته‌ها" aria-expanded="false" aria-haspopup="true" aria-controls="catDropdown"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <span class="cat-dropdown" id="catDropdown" role="menu" aria-label="همهٔ دسته‌ها" hidden>
+          <a role="menuitem" href="#products" data-nav-cat="xbox">ایکس‌باکس</a>
+          <a role="menuitem" href="#products" data-nav-cat="computer">کامپیوتر گیمینگ</a>
+          <a role="menuitem" href="#products" data-nav-cat="phone">گوشی گیمینگ</a>
+          <a role="menuitem" href="#products" data-nav-cat="mouse">موس گیمینگ</a>
+          <a role="menuitem" href="#products" data-nav-cat="keyboard">کیبورد گیمینگ</a>
+          <a role="menuitem" href="#products" data-nav-cat="headset">هدست گیمینگ</a>
+          <a role="menuitem" href="#products" data-nav-cat="gamepad">دسته و فرمان بازی</a>
+          <a role="menuitem" href="#products" data-nav-cat="minecraft">وسایل ماینکرفت</a>
+          <a role="menuitem" href="#products" data-nav-cat="gold">طلا و جواهر</a>
+          <a role="menuitem" href="#products" data-nav-cat="decor">دکوری و لایت گیمینگ</a>
+          <a role="menuitem" href="#products" data-nav-cat="beauty">آرایشی و بهداشتی</a>
+          <span class="cat-sep" aria-hidden="true"></span>
+          <a role="menuitem" href="#finder">با بودجه‌م چی بخرم؟</a>
+          <a role="menuitem" href="#products">محصول‌های واقعی</a>
+          <a role="menuitem" href="#archive">آرشیو راهنمای خرید</a>
+          <a role="menuitem" href="#about">درباره ما</a>
+          <a role="menuitem" href="#disclosure">شفافیت همکاری</a>
+          <a role="menuitem" href="#faq">پرسش‌های پرتکرار</a>
+          <a role="menuitem" href="#info">توضیحات</a>
+        </span>
+      </span>
     </nav>
     <button type="button" class="theme-btn" id="themeBtn" aria-label="حالت تیره فعال است؛ تغییر به حالت روشن روز" aria-pressed="true" title="حالت روشن روز"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
     <form class="header-search" id="headerSearchForm" role="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="headerSearch" placeholder="جست‌وجو در بازی‌نو؛ موس، هدست، پلی‌استیشن…" aria-label="جست‌وجو در محصول‌ها"></form>
@@ -1584,18 +1735,6 @@ section{padding-top:52px}
 
   <section id="productPage" class="wrap" hidden aria-label="صفحه محصول"></section>
 
-  <nav class="cat-strip wrap" aria-label="دسته‌های فروشگاه">
-    <button type="button" data-rail-cat="mouse">موس گیمینگ</button>
-    <button type="button" data-rail-cat="keyboard">کیبورد</button>
-    <button type="button" data-rail-cat="headset">هدست</button>
-    <button type="button" data-rail-cat="playstation">پلی‌استیشن</button>
-    <button type="button" data-rail-cat="xbox">ایکس‌باکس</button>
-    <button type="button" data-rail-cat="minecraft">ماینکرفت</button>
-    <button type="button" data-rail-cat="gold">طلا و جواهر</button>
-    <button type="button" data-rail-cat="computer">کامپیوتر گیمینگ</button>
-    <button type="button" data-rail-cat="phone">گوشی گیمینگ</button>
-    <button type="button" data-rail-cat="beauty">آرایشی و بهداشتی</button>
-  </nav>
 
   <!-- BANNER SLIDESHOW -->
   <section class="wrap" aria-label="بنر بازی‌نو">
@@ -1615,17 +1754,24 @@ section{padding-top:52px}
   </section>
 
   <section class="wrap" aria-label="کاروسل دسته‌ها">
-      <div class="carousel-head"><h3>دسته‌ها رو ورق بزن</h3>
-        <div class="carousel-nav"><button type="button" data-rail-prev="catRail" aria-label="دسته‌های قبلی">›</button><button type="button" data-rail-next="catRail" aria-label="دسته‌های بعدی">‹</button></div></div>
-      <div class="rail" id="catRail" aria-label="کاروسل دسته‌ها">
-        <button type="button" class="rail-cat" data-rail-cat="mouse"><svg class="icon" aria-hidden="true"><use href="#i-mouse"/></svg><b>موس گیمینگ</b><span>نشانه‌گیری دقیق‌تر و کلیک سریع‌تر</span></button>
-        <button type="button" class="rail-cat" data-rail-cat="keyboard"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg><b>کیبورد گیمینگ</b><span>حرکت نرم و فرمان‌های سریع</span></button>
-        <button type="button" class="rail-cat" data-rail-cat="headset"><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg><b>هدست گیمینگ</b><span>صدای واضح و صحبت با تیم</span></button>
-        <button type="button" class="rail-cat" data-rail-cat="playstation"><svg class="icon" aria-hidden="true"><use href="#i-gamepad"/></svg><b>پلی‌استیشن</b><span>دسته، شارژر، محافظ و پایه</span></button>
-        <button type="button" class="rail-cat" data-rail-cat="minecraft"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg><b>ماینکرفت</b><span>لگو، دکوری، ماگ و بازی فکری</span></button>
-        <button type="button" class="rail-cat" data-rail-cat="gold"><svg class="icon" aria-hidden="true"><use href="#i-gold"/></svg><b>طلا و جواهر</b><span>شمش و سکه گرمی، گردنبند و آویز طلا</span></button>
-        <button type="button" class="rail-cat" data-rail-cat="beauty"><svg class="icon" aria-hidden="true"><use href="#i-beauty"/></svg><b>آرایشی و بهداشتی</b><span>رژ لب، کرم پودر، ضدآفتاب و مراقبت مو</span></button>
-      </div>
+      <div class="carousel-head"><h3>دسته‌ها رو ورق بزن</h3></div>
+      <span class="cat-menu cat-picker" data-picker="rail">
+        <button type="button" class="cat-main cat-main-btn" data-cat="playstation" aria-label="انتخاب دستهٔ پلی‌استیشن">پلی‌استیشن</button>
+        <button type="button" class="cat-arrow" aria-label="باز کردن فهرست همهٔ دسته‌ها" aria-expanded="false" aria-haspopup="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <span class="cat-dropdown" role="menu" aria-label="همهٔ دسته‌ها" hidden>
+          <button type="button" role="menuitem" data-pick="xbox">ایکس‌باکس</button>
+          <button type="button" role="menuitem" data-pick="computer">کامپیوتر گیمینگ</button>
+          <button type="button" role="menuitem" data-pick="phone">گوشی گیمینگ</button>
+          <button type="button" role="menuitem" data-pick="mouse">موس گیمینگ</button>
+          <button type="button" role="menuitem" data-pick="keyboard">کیبورد گیمینگ</button>
+          <button type="button" role="menuitem" data-pick="headset">هدست گیمینگ</button>
+          <button type="button" role="menuitem" data-pick="gamepad">دسته و فرمان بازی</button>
+          <button type="button" role="menuitem" data-pick="minecraft">وسایل ماینکرفت</button>
+          <button type="button" role="menuitem" data-pick="gold">طلا و جواهر</button>
+          <button type="button" role="menuitem" data-pick="decor">دکوری و لایت گیمینگ</button>
+          <button type="button" role="menuitem" data-pick="beauty">آرایشی و بهداشتی</button>
+        </span>
+      </span>
   </section>
 
   <!-- HERO -->
@@ -1691,6 +1837,13 @@ section{padding-top:52px}
       <div class="product-tools">
         <label class="search-box"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="productSearch" placeholder="جست‌وجو در محصول‌ها؛ مثلاً گوشی پوکو، پلی‌استیشن، RTX، کریپر، رژ لب، شمش طلا…" aria-label="جست‌وجو در محصول‌های واقعی"></label>
       </div>
+      <span class="cat-menu cat-picker" data-picker="filter">
+        <button type="button" class="cat-main cat-main-btn" data-cat="playstation" aria-label="انتخاب دستهٔ پلی‌استیشن">پلی‌استیشن</button>
+        <button type="button" class="cat-arrow" aria-label="باز کردن فهرست همهٔ دسته‌ها" aria-expanded="false" aria-haspopup="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <span class="cat-dropdown" role="menu" aria-label="فیلتر همهٔ دسته‌ها" hidden>
+          <!-- filter items are built from the product tabs, with counts -->
+        </span>
+      </span>
       <div class="tabs" role="tablist" aria-label="فیلتر دسته محصول‌ها" id="productTabs"></div>
       <div class="tabs sub-tabs" role="group" aria-label="زیر‌دسته‌های محصول‌ها" id="subTabs" hidden></div>
       <p class="product-count" id="productCount" aria-live="polite"></p>
@@ -1798,6 +1951,23 @@ section{padding-top:52px}
         <p>روی هر دسته بزن تا ابزار انتخاب، پیشنهاد همون دسته رو برات آماده کنه؛ زیر کارت‌ها هم برای هر دسته یک معرفی کوتاه و لینک مستقیم به محصول‌ها و راهنماهاش گذاشته‌ایم.</p>
       </div>
 
+      <span class="cat-menu cat-picker" data-picker="categories">
+        <button type="button" class="cat-main cat-main-btn" data-cat="playstation" aria-label="انتخاب دستهٔ پلی‌استیشن">پلی‌استیشن</button>
+        <button type="button" class="cat-arrow" aria-label="باز کردن فهرست همهٔ دسته‌ها" aria-expanded="false" aria-haspopup="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <span class="cat-dropdown" role="menu" aria-label="همهٔ دسته‌ها" hidden>
+          <button type="button" role="menuitem" data-pick="xbox">ایکس‌باکس</button>
+          <button type="button" role="menuitem" data-pick="computer">کامپیوتر گیمینگ</button>
+          <button type="button" role="menuitem" data-pick="phone">گوشی گیمینگ</button>
+          <button type="button" role="menuitem" data-pick="mouse">موس گیمینگ</button>
+          <button type="button" role="menuitem" data-pick="keyboard">کیبورد گیمینگ</button>
+          <button type="button" role="menuitem" data-pick="headset">هدست گیمینگ</button>
+          <button type="button" role="menuitem" data-pick="gamepad">دسته و فرمان بازی</button>
+          <button type="button" role="menuitem" data-pick="minecraft">وسایل ماینکرفت</button>
+          <button type="button" role="menuitem" data-pick="gold">طلا و جواهر</button>
+          <button type="button" role="menuitem" data-pick="decor">دکوری و لایت گیمینگ</button>
+          <button type="button" role="menuitem" data-pick="beauty">آرایشی و بهداشتی</button>
+        </span>
+      </span>
       <div class="cards" id="catCards"></div>
       <div class="cat-intros">
         <article class="cat-intro" id="cat-playstation">
@@ -2834,18 +3004,23 @@ section{padding-top:52px}
   <div class="wrap foot">
     <span><b>بازی‌نو <span dir="ltr">BaziNo</span></b> — پیشنهاد وسایل گیمینگ؛ انتخاب درست، قبل از خرید.</span>
     <nav class="foot-links" aria-label="پیوندهای پایانی سایت">
-      <a href="#products" data-nav-cat="playstation">خرید وسایل پلی‌استیشن</a>
-      <a href="#products" data-nav-cat="xbox">خرید وسایل ایکس‌باکس</a>
-      <a href="#products" data-nav-cat="mouse">خرید موس گیمینگ</a>
-      <a href="#products" data-nav-cat="keyboard">خرید کیبورد گیمینگ</a>
-      <a href="#products" data-nav-cat="headset">خرید هدست گیمینگ</a>
-      <a href="#products" data-nav-cat="computer">خرید کامپیوتر گیمینگ</a>
-      <a href="#products" data-nav-cat="phone">خرید گوشی گیمینگ</a>
-      <a href="#products" data-nav-cat="gamepad">خرید دسته بازی</a>
-      <a href="#products" data-nav-cat="minecraft">خرید وسایل ماینکرفت</a>
-      <a href="#products" data-nav-cat="gold">خرید طلا و جواهر</a>
-      <a href="#products" data-nav-cat="decor">خرید دکوری و لایت گیمینگ</a>
-      <a href="#products" data-nav-cat="beauty">خرید وسایل آرایشی و بهداشتی</a>
+      <span class="cat-menu cat-picker cat-picker--up" data-picker="footer">
+        <button type="button" class="cat-main cat-main-btn" data-cat="playstation" aria-label="انتخاب دستهٔ پلی‌استیشن">پلی‌استیشن</button>
+        <button type="button" class="cat-arrow" aria-label="باز کردن فهرست همهٔ دسته‌ها" aria-expanded="false" aria-haspopup="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <span class="cat-dropdown" role="menu" aria-label="همهٔ دسته‌ها" hidden>
+          <button type="button" role="menuitem" data-pick="xbox">ایکس‌باکس</button>
+          <button type="button" role="menuitem" data-pick="computer">کامپیوتر گیمینگ</button>
+          <button type="button" role="menuitem" data-pick="phone">گوشی گیمینگ</button>
+          <button type="button" role="menuitem" data-pick="mouse">موس گیمینگ</button>
+          <button type="button" role="menuitem" data-pick="keyboard">کیبورد گیمینگ</button>
+          <button type="button" role="menuitem" data-pick="headset">هدست گیمینگ</button>
+          <button type="button" role="menuitem" data-pick="gamepad">دسته و فرمان بازی</button>
+          <button type="button" role="menuitem" data-pick="minecraft">وسایل ماینکرفت</button>
+          <button type="button" role="menuitem" data-pick="gold">طلا و جواهر</button>
+          <button type="button" role="menuitem" data-pick="decor">دکوری و لایت گیمینگ</button>
+          <button type="button" role="menuitem" data-pick="beauty">آرایشی و بهداشتی</button>
+        </span>
+      </span>
       <a href="#archive">آرشیو راهنمای خرید وسایل گیمینگ</a>
       <a href="#faq">پرسش‌های پرتکرار خرید وسایل گیمینگ</a>
       <a href="#info">توضیحات کامل قبل از خرید</a>
@@ -3319,7 +3494,7 @@ function renderBundle(){
   var box=document.getElementById("bundleAlloc"); box.innerHTML="";
   alloc.forEach(function(a){
     var row=el("div","alloc-row","<span>"+a[0]+"</span>"+
-      '<span class="bar"><span class="fill" style="display:block;background:linear-gradient(90deg,'+a[2]+','+a[2]+'cc)"></span></span>'+
+      '<span class="bar"><span class="fill" data-c="'+a[2]+'" style="display:block;background:linear-gradient(90deg,'+a[2]+','+a[2]+'cc)"></span></span>'+
       '<span class="pct">'+faNum(a[1])+"٪</span>");
     box.appendChild(row);
     var fill=row.querySelector(".fill");
@@ -8764,6 +8939,173 @@ renderCompare(state.cat);
   if(month===1&&day<=13) label="🌱 نوروز بازی‌نو";
   var b=document.getElementById("seasonBadge");
   if(b) b.textContent=label;
+})();
+</script>
+
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
+<button type="button" class="snow-toggle" id="snowToggle" aria-pressed="true" aria-label="قطع کردن برف زمستانی"><span aria-hidden="true">❄️</span><span id="snowToggleText">قطع برف</span></button>
+<script>
+/* ===== category dropdowns: PlayStation + arrow opens every category =====
+   The same short picker replaces the long category rows in the header,
+   the product filter tabs, the category rail, the categories section
+   and the footer. Picking a category filters/selects exactly as before. */
+(function(){
+  var menus=Array.prototype.slice.call(document.querySelectorAll(".cat-menu"));
+  if(!menus.length) return;
+
+  /* filter picker items come from the (now hidden) product tabs, with counts */
+  var filterPicker=document.querySelector('[data-picker="filter"]');
+  var filterMain=filterPicker?filterPicker.querySelector(".cat-main-btn"):null;
+  if(filterPicker){
+    var drop=filterPicker.querySelector(".cat-dropdown");
+    document.querySelectorAll("#productTabs .tab").forEach(function(t){
+      if(t.dataset.value==="playstation") return;
+      var b=document.createElement("button");
+      b.type="button"; b.setAttribute("role","menuitem");
+      b.dataset.pick=t.dataset.value; b.textContent=t.textContent;
+      drop.appendChild(b);
+    });
+    /* keep the filter pill label in sync when the filter changes anywhere */
+    if(typeof window.setProductFilter==="function"){
+      var origFilter=window.setProductFilter;
+      window.setProductFilter=function(cat){
+        origFilter(cat);
+        var tab=document.querySelector('#productTabs .tab[data-value="'+cat+'"]');
+        if(tab&&filterMain){
+          filterMain.dataset.cat=cat;
+          filterMain.textContent=tab.textContent.replace(/\s*\([^)]*\)\s*$/,"");
+          filterMain.setAttribute("aria-label","دستهٔ انتخاب‌شده: "+filterMain.textContent);
+        }
+      };
+    }
+  }
+
+  function setOpen(menu,open){
+    var btn=menu.querySelector(".cat-arrow"), d=menu.querySelector(".cat-dropdown");
+    if(!btn||!d) return;
+    d.hidden=!open;
+    menu.classList.toggle("open",open);
+    btn.setAttribute("aria-expanded",open?"true":"false");
+    btn.setAttribute("aria-label",open?"بستن فهرست همهٔ دسته‌ها":"باز کردن فهرست همهٔ دسته‌ها");
+  }
+  function closeAll(except){
+    menus.forEach(function(m){ if(m!==except) setOpen(m,false); });
+  }
+  function goProducts(cat){
+    if(typeof window.setProductFilter==="function") window.setProductFilter(cat);
+    var t=document.getElementById("products");
+    if(t) t.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  }
+  function pick(kind,cat){
+    if(kind==="filter"){
+      if(typeof window.setProductFilter==="function") window.setProductFilter(cat);
+    }else if(kind==="categories"&&cat!=="beauty"&&cat!=="gold"&&typeof window.selectCategory==="function"){
+      window.selectCategory(cat,true);
+    }else{
+      goProducts(cat);
+    }
+  }
+
+  menus.forEach(function(menu){
+    var btn=menu.querySelector(".cat-arrow"), d=menu.querySelector(".cat-dropdown");
+    if(btn&&d){
+      btn.addEventListener("click",function(e){
+        e.stopPropagation();
+        var willOpen=d.hidden;
+        closeAll(menu);
+        setOpen(menu,willOpen);
+      });
+      d.addEventListener("click",function(e){
+        var item=e.target.closest("[data-pick],a");
+        if(!item) return;
+        setOpen(menu,false);
+        if(item.dataset&&item.dataset.pick) pick(menu.dataset.picker,item.dataset.pick);
+      });
+    }
+    var main=menu.querySelector(".cat-main-btn");
+    if(main){
+      main.addEventListener("click",function(){
+        closeAll(null);
+        pick(menu.dataset.picker,main.dataset.cat||"playstation");
+      });
+    }
+  });
+  document.addEventListener("click",function(e){
+    if(!e.target.closest(".cat-menu")) closeAll(null);
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape") return;
+    menus.forEach(function(m){
+      var d=m.querySelector(".cat-dropdown");
+      if(d&&!d.hidden){ setOpen(m,false); var b=m.querySelector(".cat-arrow"); if(b) b.focus(); }
+    });
+  });
+})();
+
+/* ===== gentle winter snowfall from the top, with an on/off button =====
+   Canvas is pointer-events:none, so it never covers clicks or content. */
+(function(){
+  var canvas=document.getElementById("snowCanvas"), toggle=document.getElementById("snowToggle"),
+      text=document.getElementById("snowToggleText");
+  if(!canvas||!toggle) return;
+  var isWinter=document.documentElement.getAttribute("data-season")==="winter";
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ctx=canvas.getContext("2d"), flakes=[], raf=null, running=false;
+  function resize(){
+    canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+    var count=Math.min(110,Math.max(36,Math.round(window.innerWidth/12)));
+    flakes=[];
+    for(var i=0;i<count;i++){
+      flakes.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        r:1+Math.random()*2.3,
+        speed:.45+Math.random()*.85,
+        sway:Math.random()*Math.PI*2,
+        swaySpeed:.004+Math.random()*.01,
+        drift:(Math.random()-.5)*.25,
+        alpha:.35+Math.random()*.55
+      });
+    }
+  }
+  function frame(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i];
+      f.y+=f.speed; f.sway+=f.swaySpeed; f.x+=Math.sin(f.sway)*.45+f.drift;
+      if(f.y>canvas.height+6){ f.y=-6; f.x=Math.random()*canvas.width; }
+      if(f.x>canvas.width+6) f.x=-6;
+      if(f.x<-6) f.x=canvas.width+6;
+      ctx.beginPath();
+      ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+      ctx.fillStyle="rgba(234,247,255,"+f.alpha+")";
+      ctx.fill();
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  function start(){
+    if(running||!isWinter) return;
+    running=true;
+    document.documentElement.classList.remove("snow-off");
+    resize();
+    raf=requestAnimationFrame(frame);
+    toggle.setAttribute("aria-pressed","true");
+    toggle.setAttribute("aria-label","قطع کردن برف زمستانی");
+    text.textContent="قطع برف";
+  }
+  function stop(){
+    running=false;
+    if(raf) cancelAnimationFrame(raf);
+    raf=null;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    document.documentElement.classList.add("snow-off");
+    toggle.setAttribute("aria-pressed","false");
+    toggle.setAttribute("aria-label","روشن کردن برف زمستانی");
+    text.textContent="برف بباره";
+  }
+  toggle.addEventListener("click",function(){ running?stop():start(); });
+  window.addEventListener("resize",function(){ if(running) resize(); });
+  if(isWinter&&!reduced) start(); else stop();
 })();
 </script>
 </body>
